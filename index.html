@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon année 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, warm and personal: a class talk about a year of firsts
+   IDEA a Canadian travel photo album: each page one big photo of mine, a red label beside it, small "postcards" of the place
+   PICTURE the student's own photo, full height, over a blurred copy of itself
+   COLOUR maple red field, near-black photo wall, white ink, pale gold for the number
+   TYPE Anton for numbers and titles, Archivo for text
+   LAYOUT laptop: photo 62% left, red label column right; phone: photo on top, label below */
+:root{color-scheme:dark;--red:#d52b1e;--deep:#a81d14;--wall:#121212;--ink:#fff;--gold:#ffd166;--soft:rgba(255,255,255,.82)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--wall);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.bar{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px max(16px,2vw);background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar .count{font:24px/1 Anton,Impact,sans-serif;letter-spacing:.02em;margin-right:auto;text-shadow:0 1px 4px #000}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+.btn:hover{background:rgba(0,0,0,.7)}
+.btn[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;overflow:hidden}
+/* photo pages */
+.pg{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr)}
+.ph{position:relative;overflow:hidden;background:var(--wall)}
+.ph .blur{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.55);transform:scale(1.05)}
+.ph .main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:clamp(12px,2.4vw,36px) clamp(12px,2.4vw,36px) 64px}
+.lab{background:var(--red);padding:clamp(24px,3.4vw,52px) clamp(20px,3vw,44px) 84px;display:flex;flex-direction:column;gap:16px;overflow-y:auto}
+.num{font:clamp(64px,9vw,128px)/.9 Anton,Impact,sans-serif;color:var(--gold)}
+.lab h2{font:clamp(34px,3.6vw,54px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.005em;text-wrap:balance}
+.where{margin:0;font-weight:600;font-size:18px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{background:rgba(0,0,0,.2);border-radius:999px;padding:5px 13px;font-weight:600;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:auto}
+.card{margin:0;background:#fff;color:#222;padding:8px 8px 6px;border-radius:3px;transform:rotate(var(--r,0deg));box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;border-radius:2px}
+.card figcaption{font-size:13px;line-height:1.3;padding-top:6px}
+.card small{display:block;color:#666;font-size:11px;line-height:1.3;margin-top:2px}
+.notes{display:none;background:#fff;color:#1a1a1a;border-radius:10px;padding:16px 18px;font-size:17px}
+body.shownotes .notes{display:block}
+.notes p{margin:0 0 10px}
+.notes .en{color:#555;font-size:15px;font-style:italic}
+.notes dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:0;font-size:15px}
+.notes dt{font-weight:800}
+.notes dd{margin:0;color:#444}
+/* cover and end */
+.wall{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:4px}
+.wall img{width:100%;height:100%;object-fit:cover;filter:brightness(.62)}
+.stamp{position:absolute;left:max(16px,6vw);top:50%;transform:translateY(-55%);background:var(--red);padding:clamp(24px,4vw,56px);max-width:min(680px,88vw);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.stamp h1{font:clamp(52px,8vw,112px)/.95 Anton,Impact,sans-serif;margin:0 0 14px;text-wrap:balance}
+.stamp h1 b{color:var(--gold);font-weight:400}
+.stamp p{margin:0;font-size:clamp(18px,1.8vw,24px);font-weight:600;color:var(--soft)}
+.end .stamp{left:auto;right:max(16px,6vw)}
+.end .stamp ul{margin:14px 0 0;padding-left:1.1em;font-size:18px;line-height:1.5}
+.hint{position:absolute;right:max(16px,2vw);top:14px;font-size:14px;color:var(--soft);text-shadow:0 1px 3px #000}
+@media(max-width:760px),(orientation:portrait) and (max-width:1000px){
+  .pg{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow-y:auto}
+  .ph{height:58svh}
+  .ph .main{padding:10px}
+  .lab{padding-bottom:96px;overflow:visible}
+  .num{font-size:64px}
+  .hint{display:none}
+  #fsBtn{display:none}
+  .bar{gap:6px}
+  .stamp{top:auto;bottom:90px;transform:none;left:16px;right:16px}
+  .end .stamp{left:16px;right:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .slide.on .main{animation:rise .6s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" tabindex="-1">
+  <section class="slide cover" id="debut" aria-label="Titre">
+    <div class="wall" id="wall"></div>
+    <div class="stamp">
+      <h1>Mon année 2026 en <b>12</b> photos</h1>
+      <p>Une année pleine de premières fois</p>
+    </div>
+    <p class="hint">Flèches ← → pour avancer · N pour les notes · F pour plein écran</p>
+  </section>
+  <!-- photo pages are inserted here -->
+  <section class="slide end" id="merci" aria-label="Fin">
+    <div class="wall" id="wall2"></div>
+    <div class="stamp">
+      <h1>Merci&nbsp;!</h1>
+      <p>Cette année, j'ai vécu beaucoup de premières fois&nbsp;:</p>
+      <ul>
+        <li>ma première fois à Vancouver, Toronto et Ottawa</li>
+        <li>mon équipe enfin en personne</li>
+        <li>mon premier match de MLS</li>
+      </ul>
+      <p style="margin-top:16px">Des questions&nbsp;?</p>
+    </div>
+  </section>
+</main>
+
+<nav class="bar" aria-label="Navigation">
+  <span class="count" id="count">Titre</span>
+  <button class="btn" id="notesBtn" aria-pressed="false" title="Notes (N)">Mes notes</button>
+  <button class="btn" id="fsBtn" title="Plein écran (F)">Plein écran</button>
+  <button class="btn" id="prev" aria-label="Photo précédente">←</button>
+  <button class="btn" id="next" aria-label="Photo suivante">→</button>
+</nav>
+
+<script>
+{
+const P = [
+ {t:"Le mont Mégantic", w:"Notre-Dame-des-Bois, Québec", k:["randonnée","nature","brouillard"],
+  fr:"J'ai fait une excursion au mont Mégantic, à Notre-Dame-des-Bois. Il y avait beaucoup de brouillard, mais la nature était magnifique !",
+  en:"I went on a trip to Mont Mégantic. There was a lot of fog, but nature was beautiful.",
+  v:[["une excursion","a trip / outing"],["le brouillard","fog"],["magnifique","beautiful"]], x:[]},
+ {t:"La Coupe du monde", w:"Montréal, 22 mai", k:["FIFA","le trophée","première fois"],
+  fr:"Le 22 mai, j'ai vu le vrai trophée de la Coupe du monde de la FIFA à Montréal. C'était la première fois de ma vie !",
+  en:"On May 22, I saw the real FIFA World Cup trophy in Montreal. It was the first time in my life!",
+  v:[["le trophée","the trophy"],["la première fois","the first time"],["de ma vie","in my life"]], x:[]},
+ {t:"Le nouveau bureau", w:"Au travail", k:["équipe","en personne","enfin !"],
+  fr:"On a travaillé à distance pendant longtemps. Cette année, j'ai découvert notre nouveau bureau et j'ai enfin rencontré mon équipe en personne.",
+  en:"We worked remotely for a long time. This year I discovered our new office and finally met my team in person.",
+  v:[["à distance","remotely"],["enfin","finally"],["en personne","in person"]], x:[]},
+ {t:"Argentine – Cap-Vert", w:"Avec Lyra, Teressa et Mikhail", k:["match de foot","entre amis","ambiance"],
+  fr:"Avec Lyra, Teressa et Mikhail, on a regardé le match Argentine contre Cap-Vert. Il y avait beaucoup de fans et une super ambiance !",
+  en:"I went out with Lyra, Teressa and Mikhail to watch Argentina vs Cape Verde. There were lots of fans and a great atmosphere!",
+  v:[["avec mes amis","with my friends"],["regarder un match","to watch a game"],["l'ambiance (f.)","the atmosphere"]], x:[]},
+ {t:"Vancouver", w:"La montagne Grouse, Colombie-Britannique", k:["première visite","télésiège","la vue"],
+  fr:"J'ai visité Vancouver pour la première fois. On a pris le télésiège sur la montagne Grouse. De là-haut, on voit la ville et l'océan.",
+  en:"I visited Vancouver for the first time. We took the chairlift on Grouse Mountain. From up there, you can see the city and the ocean.",
+  v:[["le télésiège","the chairlift"],["de là-haut","from up there"],["l'océan (m.)","the ocean"]], x:[]},
+ {t:"Toronto", w:"Chez mon amie", k:["amitié","immigration","retrouvailles"],
+  fr:"Mon amie a immigré au Canada cette année. Je lui ai rendu visite à Toronto et on a passé de très beaux moments ensemble.",
+  en:"My friend immigrated to Canada this year. I visited her in Toronto and we had a great time together.",
+  v:[["immigrer","to immigrate"],["rendre visite à quelqu'un","to visit someone"],["ensemble","together"]], x:[]},
+ {t:"La Tour CN", w:"Toronto, Ontario", k:["la nuit","la vue","553 mètres"],
+  fr:"Le soir, on a visité la Tour CN. La vue sur Toronto la nuit était incroyable, avec toutes les lumières de la ville.",
+  en:"In the evening we visited the CN Tower. The view of Toronto at night was incredible, with all the city lights.",
+  v:[["le soir","in the evening"],["les lumières","the lights"],["incroyable","incredible"]], x:[]},
+ {t:"Le Musée royal de l'Ontario", w:"Toronto, Ontario", k:["dinosaure","fossile","énorme"],
+  fr:"Au Musée royal de l'Ontario, j'ai vu un squelette de dinosaure de près pour la première fois. Il était énorme et très détaillé !",
+  en:"At the Royal Ontario Museum, I saw a dinosaur skeleton up close for the first time. It was huge and very detailed!",
+  v:[["un squelette","a skeleton"],["de près","up close"],["énorme","huge"]], x:[]},
+ {t:"Halloween en classe", w:"Notre cours de français", k:["costumes","fête","ensemble"],
+  fr:"On a fait une fête d'Halloween en classe. Tout le monde avait un costume. C'était très drôle de voir vos costumes !",
+  en:"We had a Halloween party in class. Everyone had a costume. It was really fun to see your costumes!",
+  v:[["une fête","a party"],["un costume","a costume"],["drôle","funny"]], x:[]},
+ {t:"Une conférence", w:"Montréal, avec mes collègues", k:["apprendre","réseautage","collègues"],
+  fr:"J'ai participé à une conférence à Montréal avec mes collègues. On a appris beaucoup de choses et on a rencontré beaucoup de gens.",
+  en:"I took part in a conference in Montreal with my colleagues. We learned a lot and met many people.",
+  v:[["participer à","to take part in"],["le réseautage","networking"],["des gens","people"]], x:[]},
+ {t:"Ottawa", w:"La capitale du Canada", k:["première visite","Parlement","histoire"],
+  fr:"J'ai visité Ottawa, la capitale du Canada, pour la première fois. On a fait une visite guidée des bâtiments historiques de la colline du Parlement.",
+  en:"I visited Ottawa, the capital of Canada, for the first time. We took a guided tour of the historic buildings on Parliament Hill.",
+  v:[["la capitale","the capital"],["une visite guidée","a guided tour"],["la colline du Parlement","Parliament Hill"]], x:[]},
+ {t:"Mon premier match de MLS", w:"CF Montréal contre Whitecaps de Vancouver", k:["Thomas Müller","Alexis Sánchez","un rêve"],
+  fr:"J'ai vu mon premier match de MLS : le CF Montréal contre les Whitecaps de Vancouver. J'ai vu Thomas Müller et Alexis Sánchez jouer en vrai. Pour un fan de foot, c'était un rêve !",
+  en:"I saw my first MLS game: CF Montréal vs Vancouver Whitecaps. I saw Thomas Müller and Alexis Sánchez play in real life. For a football fan, it was a dream!",
+  v:[["en vrai","in real life"],["un rêve","a dream"],["l'ambiance était électrique","the atmosphere was electric"]], x:[]}
+];
+/* extra photos of places and people (not mine), with credits */
+const X = {
+ 1:[{f:"x-megantic.jpg",c:"Le mont Mégantic en été",by:"Neumeier",lic:"CC BY-SA 3.0"}],
+ 2:[{f:"x-trophy.jpg",c:"Le trophée de la Coupe du monde",by:"Djuradj Vujcic",lic:"CC BY 2.0"}],
+ 5:[{f:"x-grouse.jpg",c:"Le téléphérique de la montagne Grouse",by:"Pburka",lic:"domaine public"}],
+ 8:[{f:"x-rom.jpg",c:"Le Musée royal de l'Ontario",by:"Maksim Sokolov",lic:"CC BY-SA 4.0"}],
+ 11:[{f:"x-parliament.jpg",c:"La colline du Parlement",by:"Wladyslaw",lic:"CC BY-SA 3.0"}],
+ 12:[{f:"x-muller.jpg",c:"Thomas Müller",by:"Werner100359",lic:"CC BY-SA 4.0"},{f:"x-sanchez.jpg",c:"Alexis Sánchez",by:"Кирилл Венедиктов",lic:"CC BY-SA 3.0"}]
+};
+P.forEach((p,i)=>{ p.x = X[i+1] || []; });
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const deck = document.getElementById('deck');
+const end = document.getElementById('merci');
+const html = P.map((p,i)=>`
+<section class="slide pg" id="photo-${i+1}" aria-label="Photo ${i+1} : ${esc(p.t)}">
+  <div class="ph">
+    <img class="blur" src="img/${i+1}.jpg" alt="" aria-hidden="true">
+    <img class="main" src="img/${i+1}.jpg" alt="${esc(p.t)}" ${i>1?'loading="lazy"':''}>
+  </div>
+  <div class="lab">
+    <div class="num">${i+1}</div>
+    <h2>${esc(p.t)}</h2>
+    <p class="where">${esc(p.w)}</p>
+    <ul class="chips">${p.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
+    <div class="notes">
+      <p>${esc(p.fr)}</p>
+      <p class="en">${esc(p.en)}</p>
+      <dl>${p.v.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
+    </div>
+    ${p.x.length?`<div class="cards">${p.x.map((c,j)=>`
+      <figure class="card" style="--r:${j%2?2:-2}deg">
+        <img src="img/${esc(c.f)}" alt="${esc(c.c)}" loading="lazy">
+        <figcaption>${esc(c.c)}<small>Photo : ${esc(c.by)}, ${esc(c.lic)}, Wikimedia Commons</small></figcaption>
+      </figure>`).join('')}</div>`:''}
+  </div>
+</section>`).join('');
+end.insertAdjacentHTML('beforebegin', html);
+
+const wallImgs = [1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<img src="img/${n}.jpg" alt="">`).join('');
+document.getElementById('wall').innerHTML = wallImgs;
+document.getElementById('wall2').innerHTML = wallImgs;
+
+const slides = [...deck.querySelectorAll('.slide')];
+const count = document.getElementById('count');
+let cur = 0;
+const label = i => i===0 ? 'Titre' : i===slides.length-1 ? 'Merci' : `${i} / 12`;
+const go = i => {
+  i = Math.max(0, Math.min(slides.length-1, i));
+  slides[i].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', inline:'start', block:'nearest'});
+};
+const setCur = i => {
+  if (i===cur && slides[i].classList.contains('on')) return;
+  slides[cur]?.classList.remove('on');
+  cur = i; slides[i].classList.add('on');
+  count.textContent = label(i);
+  try { history.replaceState(null,'','#'+slides[i].id); } catch(e) {}
+};
+const onScroll = () => { const i = Math.round(deck.scrollLeft / deck.clientWidth); if (i!==cur) setCur(i); };
+deck.addEventListener('scroll', onScroll, {passive:true});
+
+document.getElementById('prev').addEventListener('click', ()=>go(cur-1));
+document.getElementById('next').addEventListener('click', ()=>go(cur+1));
+const nb = document.getElementById('notesBtn');
+const toggleNotes = () => { const on = document.body.classList.toggle('shownotes'); nb.setAttribute('aria-pressed', on); };
+nb.addEventListener('click', toggleNotes);
+const fs = () => {
+  try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); } catch(e) {}
+};
+document.getElementById('fsBtn').addEventListener('click', fs);
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,textarea')) return;
+  const k = e.key;
+  if (['ArrowRight','PageDown',' ','Enter'].includes(k)) { e.preventDefault(); go(cur+1); }
+  else if (['ArrowLeft','PageUp','Backspace'].includes(k)) { e.preventDefault(); go(cur-1); }
+  else if (k==='Home') { e.preventDefault(); go(0); }
+  else if (k==='End') { e.preventDefault(); go(slides.length-1); }
+  else if (k==='n' || k==='N') toggleNotes();
+  else if (k==='f' || k==='F') fs();
+});
+const fromHash = () => { const s = document.getElementById(location.hash.slice(1)); const i = slides.indexOf(s); if (i>=0) { slides[i].scrollIntoView({inline:'start',block:'nearest'}); setCur(i); } };
+window.addEventListener('hashchange', fromHash);
+window.addEventListener('resize', () => slides[cur].scrollIntoView({inline:'start',block:'nearest'}));
+slides[0].classList.add('on');
+fromHash();
+}
+</script>
+</body>
+</html>
