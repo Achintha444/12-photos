@@ -107,7 +107,7 @@ body.shownotes .notes{display:block}
 </main>
 
 <nav class="bar" aria-label="Navigation">
-  <span class="count" id="count">Titre</span>
+  <span class="count" id="count"></span>
   <button class="btn" id="notesBtn" aria-pressed="false" title="Notes (N)">Mes notes</button>
   <button class="btn" id="fsBtn" title="Plein écran (F)">Plein écran</button>
   <button class="btn" id="prev" aria-label="Photo précédente">←</button>
@@ -168,9 +168,11 @@ const P = [
 ];
 /* extra photos of places and people (not mine), with credits */
 const X = {
- 1:[{f:"x-megantic.jpg",c:"Le mont Mégantic en été",by:"Neumeier",lic:"CC BY-SA 3.0"}],
- 2:[{f:"x-trophy.jpg",c:"Le trophée de la Coupe du monde",by:"Djuradj Vujcic",lic:"CC BY 2.0"}],
- 5:[{f:"x-grouse.jpg",c:"Le téléphérique de la montagne Grouse",by:"Pburka",lic:"domaine public"}],
+ 1:[{f:"x-megantic.jpg",c:"Le mont Mégantic en été",by:"Neumeier",lic:"CC BY-SA 3.0"},{f:"x-observatoire.jpg",c:"L'observatoire au sommet",by:"Jean-Pierre Guillet",lic:"CC BY-SA 4.0"}],
+ 2:[{f:"x-trophy.jpg",c:"Le trophée de la Coupe du monde",by:"Djuradj Vujcic",lic:"CC BY 2.0"},{f:"x-champions.jpg",c:"Messi et l'Argentine soulèvent la Coupe, 2022",by:"Sebas",lic:"CC BY 3.0"}],
+ 4:[{f:"x-messi.jpg",c:"Messi à la Coupe du monde 2026",by:"Bryan Berlin",lic:"CC BY-SA 4.0"}],
+ 5:[{f:"x-grouse.jpg",c:"Le téléphérique de la montagne Grouse",by:"Pburka",lic:"domaine public"},{f:"x-grizzly.jpg",c:"Grinder et Coola, les grizzlis de la montagne Grouse",by:"dronepicr",lic:"CC BY 2.0"}],
+ 7:[{f:"x-cntower.jpg",c:"La Tour CN la nuit",by:"Wladyslaw Sojka",lic:"CC BY 3.0"}],
  8:[{f:"x-rom.jpg",c:"Le Musée royal de l'Ontario",by:"Maksim Sokolov",lic:"CC BY-SA 4.0"}],
  11:[{f:"x-parliament.jpg",c:"La colline du Parlement",by:"Wladyslaw",lic:"CC BY-SA 3.0"}],
  12:[{f:"x-muller.jpg",c:"Thomas Müller",by:"Werner100359",lic:"CC BY-SA 4.0"},{f:"x-sanchez.jpg",c:"Alexis Sánchez",by:"Кирилл Венедиктов",lic:"CC BY-SA 3.0"}]
@@ -212,7 +214,7 @@ document.getElementById('wall2').innerHTML = wallImgs;
 const slides = [...deck.querySelectorAll('.slide')];
 const count = document.getElementById('count');
 let cur = 0;
-const label = i => i===0 ? 'Titre' : i===slides.length-1 ? 'Merci' : `${i} / 12`;
+const label = i => i===0 || i===slides.length-1 ? '' : `${i} / 12`;
 const go = i => {
   i = Math.max(0, Math.min(slides.length-1, i));
   slides[i].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', inline:'start', block:'nearest'});
